@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATT&amp;CK Guide — Friendly Visual Guide to MITRE ATT&amp;CK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Minimal Sticky Topbar -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">🛡️</span>
+        <span class="brand-name">ATT&amp;CK <span class="accent">Guide</span></span>
+      </a>
+      <nav class="top-nav" aria-label="Page sections">
+        <a href="#concepts">Basics</a>
+        <a href="#explorer">Matrix Explorer</a>
+        <a href="#perspectives">Offense vs Defense</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- Split Hero -->
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Free Visual Reference · Zero Jargon Overload</span>
+        <h1>Learn <span class="grad-text">MITRE ATT&amp;CK</span> the Friendly Way</h1>
+        <p class="hero-lead">
+          Every tactic, technique, sub-technique, log source, and detection signal explained with
+          plain-English analogies, step-by-step flows, and custom illustrations.
+        </p>
+        <div class="hero-actions">
+          <a href="#explorer" class="btn btn-primary">Explore Techniques →</a>
+          <a href="#concepts" class="btn btn-ghost">Start with Basics</a>
+        </div>
+        <div class="hero-metrics">
+          <div><strong>14</strong><span>Tactics</span></div>
+          <div><strong id="stat-techs">20</strong><span>Core Techniques</span></div>
+          <div><strong>4-Step</strong><span>Visual Flows</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="images/hero-banner.jpg" alt="Cyber detective exploring a glowing MITRE ATT&CK matrix" />
+      </div>
+    </section>
+
+    <!-- Concept Trio -->
+    <section id="concepts" class="section">
+      <div class="section-head">
+        <h2>The 3 Building Blocks</h2>
+        <p>Understand the entire MITRE ATT&amp;CK hierarchy in 30 seconds.</p>
+      </div>
+      <div class="trio-grid">
+        <article class="concept-card">
+          <img src="images/tactic.jpg" alt="Holographic tactical roadmap showing attack goals" />
+          <div class="concept-body">
+            <span class="pill pill-cyan">TA####</span>
+            <h3>Tactic = The “WHY”</h3>
+            <p>The attacker’s goal at a stage of the attack — like <strong>Initial Access</strong> or <strong>Persistence</strong>.</p>
+          </div>
+        </article>
+        <article class="concept-card">
+          <img src="images/technique.jpg" alt="Futuristic toolbox with cyber technique gadgets" />
+          <div class="concept-body">
+            <span class="pill pill-violet">T####</span>
+            <h3>Technique = The “HOW”</h3>
+            <p>The specific trick used to reach that goal — like <strong>Phishing (T1566)</strong> or <strong>Brute Force (T1110)</strong>.</p>
+          </div>
+        </article>
+        <article class="concept-card">
+          <img src="images/subtechnique.jpg" alt="Magnifying glass zooming into a glowing puzzle piece" />
+          <div class="concept-body">
+            <span class="pill pill-amber">T####.###</span>
+            <h3>Sub-technique = Exact Detail</h3>
+            <p>Zooms in even closer — like <strong>T1566.001</strong> (Spearphishing Attachment).</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Matrix Explorer -->
+    <section id="explorer" class="section">
+      <div class="section-head row-head">
+        <div>
+          <h2>Interactive ATT&amp;CK Matrix</h2>
+          <p>Click any tactic on the lifecycle bar to filter, or open any card for the full step-by-step breakdown.</p>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="btn-random">🎲 Surprise Me</button>
+      </div>
+
+      <!-- Horizontal 14-Tactic Lifecycle Bar -->
+      <div class="lifecycle-bar" id="lifecycle-bar" aria-label="Filter by tactic"></div>
+
+      <!-- Search Row -->
+      <div class="search-row">
+        <input type="search" id="search-input" class="search-input" placeholder="Search by name, ID, analogy, or tool (e.g., Phishing, T1059, Mimikatz, LSASS)..." />
+        <span class="result-count" id="result-count">Showing 20 of 20</span>
+      </div>
+
+      <!-- Technique Cards Grid -->
+      <div class="cards-grid" id="cards-grid"></div>
+    </section>
+
+    <!-- Offense vs Defense Showcase -->
+    <section id="perspectives" class="section">
+      <div class="section-head">
+        <h2>Two Sides of Every Technique</h2>
+        <p>Knowing how attackers operate makes defending your network ten times clearer.</p>
+      </div>
+      <div class="duo-grid">
+        <article class="duo-card">
+          <img src="images/phishing.jpg" alt="Playful fox offering a glowing phishing envelope to a laptop" />
+          <div class="duo-body">
+            <span class="pill pill-rose">Offense</span>
+            <h3>Think Like an Attacker</h3>
+            <p>Real intrusions aren’t magic — they chain small, repeatable tricks from initial recon to final impact. ATT&amp;CK turns those patterns into a shared map.</p>
+          </div>
+        </article>
+        <article class="duo-card">
+          <img src="images/defense.jpg" alt="Robot guardian projecting a glowing cyber shield" />
+          <div class="duo-body">
+            <span class="pill pill-emerald">Defense</span>
+            <h3>Stop the Chain Early</h3>
+            <p>Every card includes the exact logs to watch, real detection signals, and practical mitigations so defenders can break an attack path before impact.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p><strong>ATT&amp;CK Guide</strong> — Educational visual reference inspired by the MITRE ATT&amp;CK® Enterprise Matrix.</p>
+    </div>
+  </footer>
+
+  <!-- Spacious 2-Column Reading Modal -->
+  <div class="modal-backdrop hidden" id="tech-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+
+      <div class="modal-head">
+        <div class="modal-badges">
+          <span class="pill pill-cyan mono" id="modal-id">T1566</span>
+          <span class="pill pill-violet" id="modal-tactic">Initial Access</span>
+        </div>
+        <h2 id="modal-title">Phishing</h2>
+      </div>
+
+      <div class="modal-columns">
+        <div class="modal-col">
+          <div class="info-box box-analogy">
+            <h4>🎭 Plain-English Analogy</h4>
+            <p id="modal-analogy"></p>
+          </div>
+
+          <div class="info-box box-steps">
+            <div class="steps-head">
+              <h4>🎬 How It Happens (Step by Step)</h4>
+              <button class="btn btn-ghost btn-xs" id="btn-play-steps">▶ Play</button>
+            </div>
+            <div class="step-flow" id="modal-steps"></div>
+          </div>
+
+          <div class="info-box">
+            <h4>🧠 What Attackers Do</h4>
+            <p id="modal-desc"></p>
+          </div>
+
+          <div class="info-box box-real">
+            <h4>🌍 Real-Life Event Example</h4>
+            <p id="modal-real"></p>
+          </div>
+        </div>
+
+        <div class="modal-col">
+          <div class="info-box box-subtech" id="modal-subtech-wrap">
+            <h4>🔎 Sub-technique Examples</h4>
+            <p id="modal-subtech"></p>
+          </div>
+
+          <div class="info-box box-telemetry">
+            <h4>📡 Logs &amp; Telemetry to Watch</h4>
+            <p id="modal-telemetry"></p>
+          </div>
+
+          <div class="info-box box-hunting">
+            <div class="steps-head">
+              <h4>⚡ Threat Hunting &amp; Signal</h4>
+              <button class="btn btn-ghost btn-xs" id="btn-copy-signal">Copy</button>
+            </div>
+            <p id="modal-hunting"></p>
+            <code class="signal-code" id="modal-signal"></code>
+          </div>
+
+          <div class="info-box box-defense">
+            <h4>🛡️ How Defenders Stop It</h4>
+            <p id="modal-defense"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-sm" id="btn-prev">← Previous</button>
+        <span class="modal-pos" id="modal-pos">1 / 20</span>
+        <button class="btn btn-ghost btn-sm" id="btn-next">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
